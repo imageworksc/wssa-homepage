@@ -1,0 +1,28 @@
+/* New homepage section: 50th anniversary timeline.
+   Uses the theme's own variables, type sizes and .cta-btn style. */
+#home-anniversary{padding:0;background:var(--primary-dark-blue);color:#fff;overflow:hidden;}
+#home-anniversary > .paragraph__column{display:flex;align-items:center;justify-content:space-between;gap:70px;height:640px;}
+#home-anniversary .anniversary-copy{flex:0 1 585px;}
+#home-anniversary .eyebrow{color:var(--primary-orange);font-size:18px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px;}
+#home-anniversary h2{color:#fff;font-size:48px;line-height:1.15;margin:0 0 17px;text-wrap:balance;}
+#home-anniversary a.cta-btn svg{margin-left:8px;vertical-align:-1px;}
+#home-anniversary a.cta-btn:focus-visible{outline:3px solid #fff;outline-offset:3px;}
+#home-anniversary .anniversary-visual{flex:0 0 640px;align-self:stretch;display:flex;gap:28px;}
+#home-anniversary .sheet{flex:1 1 0;min-width:0;width:0;height:auto;align-self:flex-start;border-radius:10px;border-top:5px solid var(--primary-orange);box-shadow:0 12px 34px rgba(0,0,0,.35);}
+#home-anniversary .sheet-a{margin-top:70px;}
+#home-anniversary .sheet-b{margin-top:-14px;}
+@media (max-width:1400px){
+  #home-anniversary > .paragraph__column{gap:50px;height:560px;}
+  #home-anniversary .anniversary-visual{flex-basis:50%;gap:22px;}
+}
+@media (max-width:1023px){
+  #home-anniversary > .paragraph__column{gap:36px;height:480px;}
+}
+@media (max-width:767px){
+  #home-anniversary > .paragraph__column{flex-direction:column;align-items:stretch;gap:40px;height:auto;padding-top:60px;}
+  #home-anniversary .anniversary-copy{flex:none;}
+  #home-anniversary .eyebrow{font-size:15px;}
+  #home-anniversary .anniversary-visual{flex:none;height:300px;gap:16px;}
+  #home-anniversary .sheet-a{margin-top:0;}
+  #home-anniversary .sheet-b{margin-top:36px;}
+}

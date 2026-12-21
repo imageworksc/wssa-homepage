@@ -17,10 +17,6 @@
 #home-anniversary .sheet-a{margin-top:80px;transform:rotate(-3deg);}
 #home-anniversary .sheet-b{margin-top:-30px;transform:rotate(2.5deg);}
 #home-anniversary .anniversary-visual:hover .sheet{transform:none;}
-#home-anniversary .seal{position:absolute;z-index:2;left:-58px;bottom:96px;width:150px;height:150px;border-radius:50%;background:var(--primary-orange);color:var(--primary-dark-blue);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1;box-shadow:0 0 0 6px var(--primary-dark-blue),0 0 0 8px rgba(239,151,0,.7),0 16px 34px rgba(0,0,0,.4);transform:rotate(-10deg);}
-#home-anniversary .seal b{font-size:58px;font-weight:800;letter-spacing:-.03em;}
-#home-anniversary .seal span{font-size:15px;font-weight:800;letter-spacing:.18em;margin-top:2px;}
-#home-anniversary .seal small{font-size:12px;font-weight:600;margin-top:7px;}
 /* Scroll reveal (only when reveal.js runs) */
 .reveal-ready #home-anniversary [data-reveal]{opacity:0;translate:0 40px;transition:opacity .8s ease,translate .8s ease;transition-delay:var(--d,0s);}
 .reveal-ready #home-anniversary [data-reveal].is-in{opacity:1;translate:0 0;}
@@ -32,10 +28,6 @@
 @media (max-width:1023px){
   #home-anniversary > .paragraph__column{gap:56px;height:520px;}
   #home-anniversary h2{font-size:36px;}
-  #home-anniversary .seal{width:116px;height:116px;left:-44px;bottom:70px;}
-  #home-anniversary .seal b{font-size:44px;}
-  #home-anniversary .seal span{font-size:12px;}
-  #home-anniversary .seal small{font-size:10px;}
 }
 @media (max-width:767px){
   #home-anniversary > .paragraph__column{flex-direction:column;align-items:stretch;gap:44px;height:auto;padding-top:64px;}
@@ -45,8 +37,4 @@
   #home-anniversary .anniversary-visual{flex:none;height:320px;gap:18px;margin:0 10px;}
   #home-anniversary .sheet-a{margin-top:20px;}
   #home-anniversary .sheet-b{margin-top:50px;}
-  #home-anniversary .seal{left:auto;right:-6px;bottom:auto;top:-10px;width:96px;height:96px;box-shadow:0 0 0 4px var(--primary-dark-blue),0 0 0 6px rgba(239,151,0,.7),0 10px 24px rgba(0,0,0,.4);}
-  #home-anniversary .seal b{font-size:36px;}
-  #home-anniversary .seal span{font-size:10px;}
-  #home-anniversary .seal small{display:none;}
 }

@@ -1,56 +1,27 @@
-/* Option 2: 50th anniversary section, light and centered with milestone cards. */
-#home-anniversary-2{position:relative;background:#e3e9f2;padding:100px 0 85px;overflow:hidden;}
-#home-anniversary-2 .anniversary-copy{position:relative;z-index:1;max-width:760px;margin:0 auto 70px;text-align:center;}
-#home-anniversary-2 .big-50{position:absolute;z-index:-1;left:50%;top:50%;transform:translate(-50%,-52%);font-size:420px;font-weight:800;line-height:1;letter-spacing:-.04em;color:#fff;opacity:.75;pointer-events:none;user-select:none;}
-#home-anniversary-2 .eyebrow{display:inline-block;color:var(--primary-dark-blue);font-size:16px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:0 0 18px;padding:7px 18px;border-radius:30px;background:#fff;box-shadow:0 0 0 1px rgba(239,151,0,.55);}
-#home-anniversary-2 .eyebrow::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--primary-orange);margin-right:10px;vertical-align:2px;}
-#home-anniversary-2 h2{font-size:56px;font-weight:800;line-height:1.08;margin:0 0 20px;text-wrap:balance;}
+/* Option 2: 50th anniversary section, light and centered with a horizontal timeline. */
+#home-anniversary-2{background:#e3e9f2;padding:100px 0 75px;overflow:hidden;}
+#home-anniversary-2 .anniversary-copy{max-width:760px;margin:0 auto 65px;text-align:center;}
+#home-anniversary-2 .eyebrow{color:var(--primary-dark-blue);font-size:18px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px;}
+#home-anniversary-2 h2{font-size:48px;line-height:1.15;margin:0 0 17px;text-wrap:balance;}
 #home-anniversary-2 .anniversary-copy p{text-wrap:balance;}
-#home-anniversary-2 a.cta-btn{transition:transform .2s ease,box-shadow .2s ease;box-shadow:0 8px 22px rgba(239,151,0,.35);}
-#home-anniversary-2 a.cta-btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(239,151,0,.45);}
 #home-anniversary-2 a.cta-btn svg{margin-left:8px;vertical-align:-1px;}
 #home-anniversary-2 a.cta-btn:focus-visible{outline:3px solid var(--primary-dark-blue);outline-offset:3px;}
-#home-anniversary-2 .milestones{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:26px;list-style:none;margin:0;padding:0;}
+#home-anniversary-2 .milestones{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:28px;list-style:none;margin:0;padding:0;}
 #home-anniversary-2 .milestones::before{content:"";position:absolute;top:20px;left:-50vw;right:-50vw;height:3px;background:var(--primary-orange);}
-#home-anniversary-2 .milestones li{position:relative;list-style:none;margin:0;padding:0;background:none;text-align:center;display:flex;flex-direction:column;align-items:center;}
+#home-anniversary-2 .milestones li{position:relative;list-style:none;margin:0;padding:0;background:none;text-align:center;}
 #home-anniversary-2 .milestones li::before{content:none;}
-#home-anniversary-2 .year{position:relative;z-index:1;display:inline-block;height:43px;line-height:37px;padding:0 22px;border:3px solid var(--primary-orange);border-radius:30px;background:var(--primary-dark-blue);color:#fff;font-size:18px;font-weight:700;}
-#home-anniversary-2 .year::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:22px;margin-left:-1px;background:var(--primary-orange);}
-#home-anniversary-2 .card{align-self:stretch;flex:1;margin-top:22px;background:#fff;border:1px solid #dedede;border-top:4px solid var(--primary-orange);border-radius:12px;overflow:hidden;box-shadow:3px 3px 3px rgba(0,0,0,.05),0 14px 30px rgba(36,49,70,.10);transition:transform .3s ease,box-shadow .3s ease;}
-#home-anniversary-2 .card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:transform .5s ease;}
-#home-anniversary-2 .card .title{display:block;padding:18px 18px 22px;color:var(--primary-dark-blue);font-size:17px;font-weight:700;line-height:1.35;text-wrap:balance;}
-#home-anniversary-2 li:hover .card{transform:translateY(-6px);box-shadow:3px 3px 3px rgba(0,0,0,.05),0 22px 40px rgba(36,49,70,.18);}
-#home-anniversary-2 li:hover .card img{transform:scale(1.06);}
-#home-anniversary-2 li.is-current .year{background:var(--primary-orange);color:var(--primary-dark-blue);border-color:var(--primary-dark-blue);}
-#home-anniversary-2 li.is-current .card{background:var(--primary-dark-blue);border-color:var(--primary-dark-blue);border-top-color:var(--primary-orange);}
-#home-anniversary-2 li.is-current .card .title{color:var(--primary-orange);}
-/* Scroll reveal (only when reveal.js runs) */
-.reveal-ready #home-anniversary-2 [data-reveal]{opacity:0;translate:0 40px;transition:opacity .7s ease,translate .7s ease;transition-delay:var(--d,0s);}
-.reveal-ready #home-anniversary-2 [data-reveal].is-in{opacity:1;translate:0 0;}
-@media (max-width:1400px){
-  #home-anniversary-2 .milestones{gap:18px;}
-  #home-anniversary-2 .card .title{font-size:15px;padding:14px 12px 18px;}
-  #home-anniversary-2 h2{font-size:46px;}
-  #home-anniversary-2 .big-50{font-size:360px;}
-}
-@media (max-width:1023px){
-  #home-anniversary-2 h2{font-size:36px;}
-  #home-anniversary-2 .big-50{font-size:280px;}
-  #home-anniversary-2 .year{padding:0 14px;font-size:16px;}
-  #home-anniversary-2 .card .title{font-size:13px;padding:12px 10px 16px;}
-}
+#home-anniversary-2 .year{display:inline-block;height:43px;line-height:37px;padding:0 22px;border:3px solid var(--primary-orange);border-radius:30px;background:var(--primary-dark-blue);color:#fff;font-size:18px;font-weight:700;}
+#home-anniversary-2 .milestones img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin:22px 0 16px;}
+#home-anniversary-2 .milestones .title{display:block;color:var(--primary-dark-blue);font-size:18px;font-weight:600;line-height:1.35;text-wrap:balance;}
+@media (max-width:1400px){#home-anniversary-2 .milestones{gap:20px;}#home-anniversary-2 .milestones .title{font-size:16px;}}
 @media (max-width:767px){
-  #home-anniversary-2{padding:60px 0 50px;}
-  #home-anniversary-2 .anniversary-copy{margin-bottom:44px;}
-  #home-anniversary-2 .eyebrow{font-size:13px;}
-  #home-anniversary-2 h2{font-size:32px;}
-  #home-anniversary-2 .big-50{font-size:220px;}
-  #home-anniversary-2 .milestones{grid-template-columns:1fr;gap:18px;}
+  #home-anniversary-2{padding:60px 0 30px;}
+  #home-anniversary-2 .anniversary-copy{margin-bottom:40px;}
+  #home-anniversary-2 .eyebrow{font-size:15px;}
+  #home-anniversary-2 .milestones{grid-template-columns:1fr;gap:26px;}
   #home-anniversary-2 .milestones::before{top:20px;bottom:40px;left:40px;right:auto;width:3px;height:auto;}
-  #home-anniversary-2 .milestones li{flex-direction:row;align-items:center;gap:14px;text-align:left;}
-  #home-anniversary-2 .year{flex:0 0 83px;padding:0;text-align:center;font-size:16px;}
-  #home-anniversary-2 .year::after{display:none;}
-  #home-anniversary-2 .card{margin-top:0;display:grid;grid-template-columns:104px 1fr;align-items:center;border-top-width:1px;border-left:4px solid var(--primary-orange);}
-  #home-anniversary-2 .card img{height:100%;aspect-ratio:auto;min-height:84px;}
-  #home-anniversary-2 .card .title{font-size:14px;padding:10px 12px;text-wrap:wrap;}
+  #home-anniversary-2 .milestones li{display:grid;grid-template-columns:83px 110px 1fr;gap:14px;align-items:center;text-align:left;}
+  #home-anniversary-2 .year{padding:0;text-align:center;font-size:16px;}
+  #home-anniversary-2 .milestones img{margin:0;}
+  #home-anniversary-2 .milestones .title{font-size:15px;text-wrap:wrap;}
 }

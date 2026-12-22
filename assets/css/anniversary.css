@@ -1,40 +1,78 @@
-/* New homepage section: 50th anniversary timeline (option 1).
-   Uses the theme's own variables, type and .cta-btn style. */
-#home-anniversary{position:relative;padding:0;color:#fff;overflow:hidden;
-  background:radial-gradient(circle at 74% 50%,rgba(239,151,0,.22),rgba(239,151,0,0) 42%),
-             linear-gradient(rgba(36,49,70,.92),rgba(36,49,70,.92)),
-             url(../img/lets-start.jpg) 50% 50%/cover no-repeat;}
-#home-anniversary > .paragraph__column{display:flex;align-items:center;justify-content:space-between;gap:70px;height:680px;}
-#home-anniversary .anniversary-copy{position:relative;z-index:1;flex:0 1 585px;}
-#home-anniversary .eyebrow{display:inline-block;color:var(--primary-orange);font-size:16px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:0 0 18px;padding:7px 18px;border:1px solid rgba(239,151,0,.6);border-radius:30px;background:rgba(239,151,0,.1);}
-#home-anniversary h2{color:#fff;font-size:56px;font-weight:800;line-height:1.08;margin:0 0 20px;text-wrap:balance;}
-#home-anniversary a.cta-btn{transition:transform .2s ease,box-shadow .2s ease;box-shadow:0 8px 22px rgba(239,151,0,.35);}
-#home-anniversary a.cta-btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(239,151,0,.45);}
+/* Option 1: cinematic 50th anniversary section with an auto-scrolling milestone reel.
+   Built on the theme's variables (--primary-dark-blue, --primary-orange), type and .cta-btn. */
+#home-anniversary{position:relative;padding:120px 0 110px;overflow:hidden;color:#fff;
+  background:radial-gradient(ellipse 60% 70% at 12% 20%,rgba(239,151,0,.16),rgba(239,151,0,0) 60%),
+             radial-gradient(ellipse 50% 60% at 90% 0%,rgba(94,130,190,.22),rgba(94,130,190,0) 60%),
+             linear-gradient(180deg,#1a2335 0%,var(--primary-dark-blue) 55%,#1c2638 100%);}
+#home-anniversary::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 120px);
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 75%);mask-image:linear-gradient(180deg,#000,transparent 75%);}
+#home-anniversary > .paragraph__column{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:70px;}
+#home-anniversary .ann-num{position:relative;font-size:340px;font-weight:800;line-height:.8;letter-spacing:-.06em;margin-left:-14px;
+  background:url(../img/hero-high-res.jpg) 58% 50%/cover;-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 30px 50px rgba(0,0,0,.45));user-select:none;}
+#home-anniversary .ann-num::after{content:"";position:absolute;left:18px;right:30px;bottom:-34px;height:6px;border-radius:6px;background:var(--primary-orange);}
+#home-anniversary .anniversary-copy{max-width:600px;}
+#home-anniversary .eyebrow{display:flex;align-items:center;gap:14px;color:var(--primary-orange);font-size:16px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:0 0 16px;}
+#home-anniversary .eyebrow::before{content:"";width:42px;height:2px;background:var(--primary-orange);}
+#home-anniversary h2{color:#fff;font-size:56px !important;font-weight:800;line-height:1.05;letter-spacing:-.01em;margin:0 0 20px;text-wrap:balance;}
+#home-anniversary .anniversary-copy > p:not(.eyebrow){color:rgba(255,255,255,.82);}
+#home-anniversary a.cta-btn{transition:transform .2s ease,box-shadow .2s ease;box-shadow:0 10px 26px rgba(239,151,0,.35);}
+#home-anniversary a.cta-btn:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(239,151,0,.5);}
 #home-anniversary a.cta-btn svg{margin-left:8px;vertical-align:-1px;}
 #home-anniversary a.cta-btn:focus-visible{outline:3px solid #fff;outline-offset:3px;}
-#home-anniversary .anniversary-visual{position:relative;flex:0 0 640px;align-self:stretch;display:flex;gap:30px;}
-#home-anniversary .sheet{flex:1 1 0;min-width:0;width:0;height:auto;align-self:flex-start;border-radius:12px;border-top:5px solid var(--primary-orange);box-shadow:0 24px 50px rgba(0,0,0,.45);transition:transform .5s ease;}
-#home-anniversary .sheet-a{margin-top:80px;transform:rotate(-3deg);}
-#home-anniversary .sheet-b{margin-top:-30px;transform:rotate(2.5deg);}
-#home-anniversary .anniversary-visual:hover .sheet{transform:none;}
+/* Reel */
+#home-anniversary .ann-reel{position:relative;margin-top:90px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);}
+#home-anniversary .ann-track{display:flex;width:max-content;animation:annReel 80s linear infinite;}
+#home-anniversary .ann-reel:hover .ann-track,#home-anniversary .ann-reel:focus-within .ann-track{animation-play-state:paused;}
+@keyframes annReel{to{transform:translateX(-50%);}}
+#home-anniversary .ann-list{display:flex;gap:24px;margin:0;padding:10px 12px 30px;list-style:none;}
+#home-anniversary .ann-list li{list-style:none;margin:0;padding:0;background:none;}
+#home-anniversary .ann-list li::before{content:none;}
+#home-anniversary .reel-card{position:relative;display:block;width:300px;height:390px;border-radius:18px;overflow:hidden;background:#111a29;
+  box-shadow:0 24px 50px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.08);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease;}
+#home-anniversary .reel-card img{position:absolute;inset:0;width:100% !important;height:100% !important;max-width:none;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1);}
+#home-anniversary .reel-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,28,43,0) 25%,rgba(20,28,43,.78) 58%,rgba(20,28,43,.97) 100%);}
+#home-anniversary .reel-meta{position:absolute;z-index:1;left:24px;right:24px;bottom:24px;}
+#home-anniversary .reel-year{display:block;font-size:52px;font-weight:800;line-height:1;letter-spacing:-.03em;color:#fff;}
+#home-anniversary .reel-cat{display:block;margin:12px 0 8px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--primary-orange);}
+#home-anniversary .reel-title{display:block;font-size:17px;font-weight:600;line-height:1.35;color:#fff;}
+#home-anniversary .reel-card:hover{transform:translateY(-10px);box-shadow:0 34px 60px rgba(0,0,0,.5),inset 0 0 0 1px rgba(239,151,0,.6);}
+#home-anniversary .reel-card:hover img{transform:scale(1.08);}
+#home-anniversary .reel-card.is-now{box-shadow:0 24px 50px rgba(0,0,0,.4),inset 0 0 0 2px var(--primary-orange);}
+#home-anniversary .reel-card.is-now .reel-year{color:var(--primary-orange);}
 /* Scroll reveal (only when reveal.js runs) */
-.reveal-ready #home-anniversary [data-reveal]{opacity:0;translate:0 40px;transition:opacity .8s ease,translate .8s ease;transition-delay:var(--d,0s);}
+.reveal-ready #home-anniversary [data-reveal]{opacity:0;translate:0 40px;transition:opacity .9s ease,translate .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s);}
 .reveal-ready #home-anniversary [data-reveal].is-in{opacity:1;translate:0 0;}
+@media (prefers-reduced-motion:reduce){
+  #home-anniversary .ann-track{animation:none;}
+  #home-anniversary .ann-reel{overflow-x:auto;}
+  #home-anniversary .ann-list[aria-hidden]{display:none;}
+}
 @media (max-width:1400px){
-  #home-anniversary > .paragraph__column{gap:60px;height:600px;}
-  #home-anniversary .anniversary-visual{flex-basis:50%;gap:24px;}
-  #home-anniversary h2{font-size:46px;}
+  #home-anniversary .ann-num{font-size:280px;}
+  #home-anniversary h2{font-size:46px !important;}
+  #home-anniversary > .paragraph__column{gap:56px;}
 }
 @media (max-width:1023px){
-  #home-anniversary > .paragraph__column{gap:56px;height:520px;}
-  #home-anniversary h2{font-size:36px;}
+  #home-anniversary{padding:90px 0 80px;}
+  #home-anniversary .ann-num{font-size:200px;}
+  #home-anniversary .ann-num::after{bottom:-22px;height:5px;}
+  #home-anniversary h2{font-size:36px !important;}
+  #home-anniversary .reel-card{width:250px;height:330px;}
+  #home-anniversary .reel-year{font-size:42px;}
 }
 @media (max-width:767px){
-  #home-anniversary > .paragraph__column{flex-direction:column;align-items:stretch;gap:44px;height:auto;padding-top:64px;}
-  #home-anniversary .anniversary-copy{flex:none;}
+  #home-anniversary{padding:64px 0 56px;}
+  #home-anniversary > .paragraph__column{grid-template-columns:1fr;gap:50px;}
+  #home-anniversary .ann-num{font-size:160px;margin-left:-6px;}
   #home-anniversary .eyebrow{font-size:13px;}
-  #home-anniversary h2{font-size:32px;}
-  #home-anniversary .anniversary-visual{flex:none;height:320px;gap:18px;margin:0 10px;}
-  #home-anniversary .sheet-a{margin-top:20px;}
-  #home-anniversary .sheet-b{margin-top:50px;}
+  #home-anniversary h2{font-size:32px !important;}
+  #home-anniversary .ann-reel{margin-top:50px;}
+  #home-anniversary .ann-list{gap:16px;}
+  #home-anniversary .reel-card{width:220px;height:300px;border-radius:14px;}
+  #home-anniversary .reel-meta{left:18px;right:18px;bottom:18px;}
+  #home-anniversary .reel-year{font-size:36px;}
+  #home-anniversary .reel-title{font-size:15px;}
 }

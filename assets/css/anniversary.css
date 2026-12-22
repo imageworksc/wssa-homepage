@@ -7,19 +7,18 @@
 #home-anniversary::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
   background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 120px);
   -webkit-mask-image:linear-gradient(180deg,#000,transparent 75%);mask-image:linear-gradient(180deg,#000,transparent 75%);}
-#home-anniversary > .paragraph__column{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:70px;}
-#home-anniversary .ann-num{position:relative;font-size:340px;font-weight:800;line-height:.8;letter-spacing:-.06em;margin-left:-14px;
-  background:url(../img/hero-high-res.jpg) 58% 50%/cover;-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 30px 50px rgba(0,0,0,.45));user-select:none;}
-#home-anniversary .ann-num::after{content:"";position:absolute;left:18px;right:30px;bottom:-34px;height:6px;border-radius:6px;background:var(--primary-orange);}
-#home-anniversary .anniversary-copy{max-width:600px;}
+#home-anniversary > .paragraph__column{position:relative;}
+#home-anniversary .anniversary-copy{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;align-items:end;}
+#home-anniversary .anniversary-copy > *{grid-column:1;}
+#home-anniversary .anniversary-copy > p:last-child{grid-column:2;grid-row:1 / span 3;margin:0 0 .7em;}
+#home-anniversary .anniversary-copy > p:not(.eyebrow){max-width:620px;}
 #home-anniversary .eyebrow{color:var(--primary-orange);font-size:16px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:0 0 16px;}
-#home-anniversary h2{color:#fff;font-size:56px !important;font-weight:800;line-height:1.05;letter-spacing:-.01em;margin:0 0 20px;text-wrap:balance;}
+#home-anniversary h2{color:#fff;font-size:52px !important;font-weight:800;line-height:1.1;letter-spacing:-.01em;margin:0 0 18px;white-space:nowrap;}
 #home-anniversary .anniversary-copy > p:not(.eyebrow){color:rgba(255,255,255,.82);}
 #home-anniversary a.cta-btn svg{margin-left:8px;vertical-align:-1px;}
 #home-anniversary a.cta-btn:focus-visible{outline:3px solid #fff;outline-offset:3px;}
 /* Reel */
-#home-anniversary .ann-reel{position:relative;margin-top:90px;
+#home-anniversary .ann-reel{position:relative;margin-top:64px;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);}
 #home-anniversary .ann-track{display:flex;width:max-content;animation:annReel 80s linear infinite;}
 #home-anniversary .ann-reel:hover .ann-track,#home-anniversary .ann-reel:focus-within .ann-track{animation-play-state:paused;}
@@ -47,25 +46,25 @@
   #home-anniversary .ann-reel{overflow-x:auto;}
   #home-anniversary .ann-list[aria-hidden]{display:none;}
 }
+@media (max-width:1500px){
+  #home-anniversary h2{font-size:44px !important;}
+}
 @media (max-width:1400px){
-  #home-anniversary .ann-num{font-size:280px;}
-  #home-anniversary h2{font-size:46px !important;}
-  #home-anniversary > .paragraph__column{gap:56px;}
+    #home-anniversary h2{font-size:44px !important;}
 }
 @media (max-width:1023px){
   #home-anniversary{padding:90px 0 80px;}
-  #home-anniversary .ann-num{font-size:200px;}
-  #home-anniversary .ann-num::after{bottom:-22px;height:5px;}
-  #home-anniversary h2{font-size:36px !important;}
+      #home-anniversary h2{font-size:36px !important;}
+  #home-anniversary .anniversary-copy{display:block;}
+  #home-anniversary h2{white-space:normal;text-wrap:pretty;}
+  #home-anniversary .anniversary-copy > p:last-child{margin:0;}
   #home-anniversary .reel-card{width:250px;height:330px;}
   #home-anniversary .reel-year{font-size:42px;}
 }
 @media (max-width:767px){
   #home-anniversary{padding:64px 0 56px;}
-  #home-anniversary > .paragraph__column{grid-template-columns:1fr;gap:50px;}
-  #home-anniversary .ann-num{font-size:160px;margin-left:-6px;}
-  #home-anniversary .eyebrow{font-size:13px;}
-  #home-anniversary h2{font-size:32px !important;}
+    #home-anniversary .eyebrow{font-size:13px;}
+  #home-anniversary h2{font-size:30px !important;}
   #home-anniversary .ann-reel{margin-top:50px;}
   #home-anniversary .ann-list{gap:16px;}
   #home-anniversary .reel-card{width:220px;height:300px;border-radius:14px;}

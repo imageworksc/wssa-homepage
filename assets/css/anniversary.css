@@ -1,21 +1,28 @@
-/* Option 1: 50th anniversary section with four milestone boxes.
-   The boxes use the theme's own .flex-row-style.four-wide .box component;
-   this file only adds the section spacing, the eyebrow and the box photos. */
+/* Option 1: 50th anniversary banner.
+   Built like the theme's #hero: full-width photo, white copy and the theme's .cta-btn.
+   The navy overlay uses the theme's --primary-dark-blue so the copy stays readable. */
 
 /* Section */
 #home-anniversary {
-  padding: 100px 0 20px; /* the next section is also white and brings its own top padding */
-  background: #fff;
+  padding: 140px 0;
+  color: #fff;
+  background:
+    linear-gradient(90deg, rgba(36, 49, 70, .94) 0%, rgba(36, 49, 70, .82) 45%, rgba(36, 49, 70, .35) 100%),
+    url(../img/anniversary-banner.jpg) no-repeat 70% 50% / cover;
 }
 
 /* Copy */
 #home-anniversary .anniversary-copy {
-  max-width: 640px;
-  margin-bottom: 45px;
+  width: 760px;
+  max-width: 100%;
+}
+
+#home-anniversary .anniversary-copy > p:not(.eyebrow) {
+  max-width: 630px; /* same text width as the theme's #hero */
 }
 
 #home-anniversary .eyebrow {
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   color: var(--primary-orange);
   font-size: 14px;
   font-weight: 700;
@@ -23,8 +30,11 @@
 }
 
 #home-anniversary h2 {
-  margin: 0 0 15px;
-  color: var(--primary-dark-blue);
+  margin: 0 0 20px;
+  color: #fff;
+  font-size: 48px !important; /* the theme forces h2 sizes with !important */
+  font-weight: 800;
+  line-height: 1.1;
 }
 
 #home-anniversary a.cta-btn svg {
@@ -32,39 +42,23 @@
   vertical-align: -1px;
 }
 
-/* Milestone boxes */
-#home-anniversary .box .image {
-  margin: 0 0 20px;
+#home-anniversary a.cta-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
 }
 
-#home-anniversary .box .image img {
-  display: block;
-  width: 100% !important;  /* the theme forces img sizes with !important */
-  height: auto !important;
-  aspect-ratio: 4 / 3;
-  border-radius: 8px;
-  object-fit: cover;
-}
-
-#home-anniversary .box .title {
-  display: block;
-  margin-bottom: -6px;
-  color: var(--primary-orange);
-  font-size: 25px;
-}
-
-/* Tablet: two boxes per row (the theme stacks them one per row below 1024px) */
+/* Tablet and mobile: same steps as the theme's #hero */
 @media (max-width: 1023px) {
-  #home-anniversary { padding: 70px 0 10px; }
-  #home-anniversary .flex-row-style.four-wide { display: flex; }
-  #home-anniversary .flex-row-style.four-wide .box { width: calc(50% - 10px) !important; }
+  #home-anniversary { padding: 90px 0; }
+  #home-anniversary h2 { font-size: 40px !important; }
 }
 
-/* Mobile: one box per row, as in the rest of the site */
-@media (max-width: 575px) {
-  #home-anniversary { padding: 50px 0 10px; }
-  #home-anniversary .anniversary-copy { margin-bottom: 30px; }
-  #home-anniversary .flex-row-style.four-wide { display: block; }
-  #home-anniversary .flex-row-style.four-wide .box { width: 100% !important; }
-  #home-anniversary .box .image img { aspect-ratio: 16 / 9; }
+@media (max-width: 767px) {
+  #home-anniversary {
+    padding: 60px 0;
+    background:
+      linear-gradient(rgba(36, 49, 70, .85), rgba(36, 49, 70, .85)),
+      url(../img/anniversary-banner.jpg) no-repeat 50% 50% / cover;
+  }
+  #home-anniversary h2 { font-size: 32px !important; }
 }

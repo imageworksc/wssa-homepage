@@ -6,11 +6,8 @@
 #home-anniversary-2::after{content:"";position:absolute;right:-90px;top:-90px;width:440px;height:440px;border-radius:50%;border:2px dashed rgba(36,49,70,.12);pointer-events:none;}
 #home-anniversary-2 > .paragraph__column{position:relative;z-index:1;}
 #home-anniversary-2 .ex-grid{display:grid;grid-template-columns:5fr 7fr;gap:80px;align-items:center;}
-#home-anniversary-2 .eyebrow{display:flex;align-items:center;gap:14px;color:var(--primary-orange);font-size:16px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:0 0 16px;}
-#home-anniversary-2 .eyebrow::before{content:"";width:42px;height:2px;background:var(--primary-orange);}
+#home-anniversary-2 .eyebrow{color:var(--primary-orange);font-size:16px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:0 0 16px;}
 #home-anniversary-2 h2{font-size:56px !important;font-weight:800;line-height:1.05;letter-spacing:-.01em;margin:0 0 20px;text-wrap:balance;}
-#home-anniversary-2 a.cta-btn{transition:transform .2s ease,box-shadow .2s ease;box-shadow:0 10px 26px rgba(239,151,0,.35);}
-#home-anniversary-2 a.cta-btn:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(239,151,0,.5);}
 #home-anniversary-2 a.cta-btn svg{margin-left:8px;vertical-align:-1px;}
 #home-anniversary-2 a.cta-btn:focus-visible,#home-anniversary-2 button:focus-visible{outline:3px solid var(--primary-dark-blue);outline-offset:3px;}
 /* Stage */

@@ -1,7 +1,18 @@
-/* Fades section elements in as they scroll into view. Content stays visible without JS or with reduced motion. */
-(function(){
-  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+/* Fades elements marked [data-reveal] in as they scroll into view.
+   Content stays visible when JS is off or the user prefers reduced motion. */
+(() => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!('IntersectionObserver' in window) || reduceMotion) return;
+
   document.documentElement.classList.add('reveal-ready');
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});},{threshold:.2});
-  document.querySelectorAll('[data-reveal]').forEach(function(el){io.observe(el);});
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-in');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el));
 })();

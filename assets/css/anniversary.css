@@ -1,74 +1,279 @@
-/* Option 1: cinematic 50th anniversary section with an auto-scrolling milestone reel.
+/* Option 1: 50th anniversary section with an auto-scrolling milestone reel.
    Built on the theme's variables (--primary-dark-blue, --primary-orange), type and .cta-btn. */
-#home-anniversary{position:relative;padding:120px 0 110px;overflow:hidden;color:#fff;
-  background:radial-gradient(ellipse 60% 70% at 12% 20%,rgba(239,151,0,.16),rgba(239,151,0,0) 60%),
-             radial-gradient(ellipse 50% 60% at 90% 0%,rgba(94,130,190,.22),rgba(94,130,190,0) 60%),
-             linear-gradient(180deg,#1a2335 0%,var(--primary-dark-blue) 55%,#1c2638 100%);}
-#home-anniversary::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
-  background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 120px);
-  -webkit-mask-image:linear-gradient(180deg,#000,transparent 75%);mask-image:linear-gradient(180deg,#000,transparent 75%);}
-#home-anniversary > .paragraph__column{position:relative;}
-#home-anniversary .anniversary-copy{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;align-items:end;}
-#home-anniversary .anniversary-copy > *{grid-column:1;}
-#home-anniversary .anniversary-copy > p:last-child{grid-column:2;grid-row:1 / span 3;margin:0 0 .7em;}
-#home-anniversary .anniversary-copy > p:not(.eyebrow){max-width:620px;}
-#home-anniversary .eyebrow{color:var(--primary-orange);font-size:16px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:0 0 16px;}
-#home-anniversary h2{color:#fff;font-size:52px !important;font-weight:800;line-height:1.1;letter-spacing:-.01em;margin:0 0 18px;white-space:nowrap;}
-#home-anniversary .anniversary-copy > p:not(.eyebrow){color:rgba(255,255,255,.82);}
-#home-anniversary a.cta-btn svg{margin-left:8px;vertical-align:-1px;}
-#home-anniversary a.cta-btn:focus-visible{outline:3px solid #fff;outline-offset:3px;}
-/* Reel */
-#home-anniversary .ann-reel{position:relative;margin-top:64px;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);}
-#home-anniversary .ann-track{display:flex;width:max-content;animation:annReel 80s linear infinite;}
-#home-anniversary .ann-reel:hover .ann-track,#home-anniversary .ann-reel:focus-within .ann-track{animation-play-state:paused;}
-@keyframes annReel{to{transform:translateX(-50%);}}
-#home-anniversary .ann-list{display:flex;gap:24px;margin:0;padding:10px 12px 30px;list-style:none;}
-#home-anniversary .ann-list li{list-style:none;margin:0;padding:0;background:none;}
-#home-anniversary .ann-list li::before{content:none;}
-#home-anniversary .reel-card{position:relative;display:block;width:300px;height:390px;border-radius:18px;overflow:hidden;background:#111a29;
-  box-shadow:0 24px 50px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.08);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease;}
-#home-anniversary .reel-card img{position:absolute;inset:0;width:100% !important;height:100% !important;max-width:none;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1);}
-#home-anniversary .reel-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,28,43,0) 25%,rgba(20,28,43,.78) 58%,rgba(20,28,43,.97) 100%);}
-#home-anniversary .reel-meta{position:absolute;z-index:1;left:24px;right:24px;bottom:24px;}
-#home-anniversary .reel-year{display:block;font-size:52px;font-weight:800;line-height:1;letter-spacing:-.03em;color:#fff;}
-#home-anniversary .reel-cat{display:block;margin:12px 0 8px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--primary-orange);}
-#home-anniversary .reel-title{display:block;font-size:17px;font-weight:600;line-height:1.35;color:#fff;}
-#home-anniversary .reel-card:hover{transform:translateY(-10px);box-shadow:0 34px 60px rgba(0,0,0,.5),inset 0 0 0 1px rgba(239,151,0,.6);}
-#home-anniversary .reel-card:hover img{transform:scale(1.08);}
-#home-anniversary .reel-card.is-now{box-shadow:0 24px 50px rgba(0,0,0,.4),inset 0 0 0 2px var(--primary-orange);}
-#home-anniversary .reel-card.is-now .reel-year{color:var(--primary-orange);}
-/* Scroll reveal (only when reveal.js runs) */
-.reveal-ready #home-anniversary [data-reveal]{opacity:0;translate:0 40px;transition:opacity .9s ease,translate .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s);}
-.reveal-ready #home-anniversary [data-reveal].is-in{opacity:1;translate:0 0;}
-@media (prefers-reduced-motion:reduce){
-  #home-anniversary .ann-track{animation:none;}
-  #home-anniversary .ann-reel{overflow-x:auto;}
-  #home-anniversary .ann-list[aria-hidden]{display:none;}
+
+/* Section */
+#home-anniversary {
+  position: relative;
+  padding: 120px 0 110px;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(ellipse 60% 70% at 12% 20%, rgba(239, 151, 0, .16), rgba(239, 151, 0, 0) 60%),
+    radial-gradient(ellipse 50% 60% at 90% 0%, rgba(94, 130, 190, .22), rgba(94, 130, 190, 0) 60%),
+    linear-gradient(180deg, #1a2335 0%, var(--primary-dark-blue) 55%, #1c2638 100%);
 }
-@media (max-width:1500px){
-  #home-anniversary h2{font-size:44px !important;}
+
+#home-anniversary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .5;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 120px);
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 75%);
+  mask-image: linear-gradient(180deg, #000, transparent 75%);
 }
-@media (max-width:1400px){
-    #home-anniversary h2{font-size:44px !important;}
+
+#home-anniversary > .paragraph__column {
+  position: relative;
 }
-@media (max-width:1023px){
-  #home-anniversary{padding:90px 0 80px;}
-      #home-anniversary h2{font-size:36px !important;}
-  #home-anniversary .anniversary-copy{display:block;}
-  #home-anniversary h2{white-space:normal;text-wrap:pretty;}
-  #home-anniversary .anniversary-copy > p:last-child{margin:0;}
-  #home-anniversary .reel-card{width:250px;height:330px;}
-  #home-anniversary .reel-year{font-size:42px;}
+
+/* Header: copy on the left, button on the right */
+#home-anniversary .anniversary-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 40px;
+  align-items: end;
 }
-@media (max-width:767px){
-  #home-anniversary{padding:64px 0 56px;}
-    #home-anniversary .eyebrow{font-size:13px;}
-  #home-anniversary h2{font-size:30px !important;}
-  #home-anniversary .ann-reel{margin-top:50px;}
-  #home-anniversary .ann-list{gap:16px;}
-  #home-anniversary .reel-card{width:220px;height:300px;border-radius:14px;}
-  #home-anniversary .reel-meta{left:18px;right:18px;bottom:18px;}
-  #home-anniversary .reel-year{font-size:36px;}
-  #home-anniversary .reel-title{font-size:15px;}
+
+#home-anniversary .anniversary-copy > * {
+  grid-column: 1;
+}
+
+#home-anniversary .anniversary-copy > p:last-child {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  margin: 0 0 .7em;
+}
+
+#home-anniversary .eyebrow {
+  margin: 0 0 16px;
+  color: var(--primary-orange);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+#home-anniversary h2 {
+  margin: 0 0 18px;
+  color: #fff;
+  font-size: 52px !important; /* the theme forces h2 sizes with !important */
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+
+#home-anniversary .anniversary-copy > p:not(.eyebrow) {
+  max-width: 620px;
+  color: rgba(255, 255, 255, .82);
+}
+
+#home-anniversary a.cta-btn svg {
+  margin-left: 8px;
+  vertical-align: -1px;
+}
+
+#home-anniversary a.cta-btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Reel: two copies of the list scroll left in a loop */
+#home-anniversary .ann-reel {
+  --card-w: 300px;
+  --card-h: 390px;
+  --card-gap: 24px;
+  position: relative;
+  margin-top: 64px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+#home-anniversary .ann-track {
+  display: flex;
+  width: max-content;
+  animation: ann-reel 80s linear infinite;
+}
+
+#home-anniversary .ann-reel:hover .ann-track,
+#home-anniversary .ann-reel:focus-within .ann-track {
+  animation-play-state: paused;
+}
+
+@keyframes ann-reel {
+  to { transform: translateX(-50%); }
+}
+
+#home-anniversary .ann-list {
+  display: flex;
+  gap: var(--card-gap);
+  margin: 0;
+  padding: 10px calc(var(--card-gap) / 2) 30px;
+  list-style: none;
+}
+
+#home-anniversary .ann-list li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: none;
+}
+
+#home-anniversary .ann-list li::before {
+  content: none;
+}
+
+/* Milestone card */
+#home-anniversary .reel-card {
+  position: relative;
+  display: block;
+  width: var(--card-w);
+  height: var(--card-h);
+  overflow: hidden;
+  border-radius: 18px;
+  background: #111a29;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, .4), inset 0 0 0 1px rgba(255, 255, 255, .08);
+  transition: transform .45s cubic-bezier(.2, .7, .2, 1), box-shadow .45s ease;
+}
+
+#home-anniversary .reel-card img {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;  /* the theme forces img sizes with !important */
+  height: 100% !important;
+  max-width: none;
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(.2, .7, .2, 1);
+}
+
+#home-anniversary .reel-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 28, 43, 0) 25%, rgba(20, 28, 43, .78) 58%, rgba(20, 28, 43, .97) 100%);
+}
+
+#home-anniversary .reel-meta {
+  position: absolute;
+  z-index: 1;
+  right: 24px;
+  bottom: 24px;
+  left: 24px;
+}
+
+#home-anniversary .reel-year {
+  display: block;
+  color: #fff;
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.03em;
+}
+
+#home-anniversary .reel-cat {
+  display: block;
+  margin: 12px 0 8px;
+  color: var(--primary-orange);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+#home-anniversary .reel-title {
+  display: block;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+#home-anniversary .reel-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 34px 60px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(239, 151, 0, .6);
+}
+
+#home-anniversary .reel-card:hover img {
+  transform: scale(1.08);
+}
+
+#home-anniversary .reel-card.is-now {
+  box-shadow: 0 24px 50px rgba(0, 0, 0, .4), inset 0 0 0 2px var(--primary-orange);
+}
+
+#home-anniversary .reel-card.is-now .reel-year {
+  color: var(--primary-orange);
+}
+
+/* Reduced motion: no auto-scroll, the reel scrolls by hand */
+@media (prefers-reduced-motion: reduce) {
+  #home-anniversary .ann-track { animation: none; }
+  #home-anniversary .ann-reel { overflow-x: auto; }
+  #home-anniversary .ann-list[aria-hidden] { display: none; }
+}
+
+/* Very wide screens (4K, 5K): each copy of the list must be wider than the viewport */
+@media (min-width: 2400px) {
+  #home-anniversary .ann-reel {
+    --card-w: 380px;
+    --card-h: 494px;
+    --card-gap: 28px;
+  }
+  #home-anniversary .reel-year { font-size: 60px; }
+  #home-anniversary .reel-title { font-size: 19px; }
+}
+
+@media (min-width: 3400px) {
+  #home-anniversary .ann-reel {
+    --card-w: 470px;
+    --card-h: 610px;
+    --card-gap: 32px;
+  }
+  #home-anniversary .reel-year { font-size: 72px; }
+  #home-anniversary .reel-cat { font-size: 14px; }
+  #home-anniversary .reel-title { font-size: 22px; }
+}
+
+@media (max-width: 1500px) {
+  #home-anniversary h2 { font-size: 44px !important; }
+}
+
+/* Tablet: button drops below the copy */
+@media (max-width: 1023px) {
+  #home-anniversary { padding: 90px 0 80px; }
+  #home-anniversary .anniversary-copy { display: block; }
+  #home-anniversary .anniversary-copy > p:last-child { margin: 0; }
+  #home-anniversary h2 {
+    font-size: 36px !important;
+    white-space: normal;
+    text-wrap: pretty;
+  }
+  #home-anniversary .ann-reel {
+    --card-w: 250px;
+    --card-h: 330px;
+  }
+  #home-anniversary .reel-year { font-size: 42px; }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  #home-anniversary { padding: 64px 0 56px; }
+  #home-anniversary .eyebrow { font-size: 13px; }
+  #home-anniversary h2 { font-size: 30px !important; }
+  #home-anniversary .ann-reel {
+    --card-w: 220px;
+    --card-h: 300px;
+    --card-gap: 16px;
+    margin-top: 50px;
+  }
+  #home-anniversary .reel-card { border-radius: 14px; }
+  #home-anniversary .reel-meta {
+    right: 18px;
+    bottom: 18px;
+    left: 18px;
+  }
+  #home-anniversary .reel-year { font-size: 36px; }
+  #home-anniversary .reel-title { font-size: 15px; }
 }

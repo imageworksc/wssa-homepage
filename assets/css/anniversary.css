@@ -1,5 +1,6 @@
-/* Option 1: 50th anniversary section with a slow milestone carousel.
-   Follows the theme: white section, theme h2/p sizes, .cta-btn, white cards like the hero boxes. */
+/* Option 1: 50th anniversary section with four milestone boxes.
+   The boxes use the theme's own .flex-row-style.four-wide .box component;
+   this file only adds the section spacing, the eyebrow and the box photos. */
 
 /* Section */
 #home-anniversary {
@@ -10,6 +11,7 @@
 /* Copy */
 #home-anniversary .anniversary-copy {
   max-width: 640px;
+  margin-bottom: 45px;
 }
 
 #home-anniversary .eyebrow {
@@ -30,96 +32,39 @@
   vertical-align: -1px;
 }
 
-/* Carousel: two copies of the list scroll left in a loop, inside the column */
-#home-anniversary .ann-reel {
-  margin-top: 50px;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+/* Milestone boxes */
+#home-anniversary .box .image {
+  margin: 0 0 20px;
 }
 
-#home-anniversary .ann-track {
-  display: flex;
-  width: max-content;
-  animation: ann-reel 90s linear infinite;
-}
-
-#home-anniversary .ann-reel:hover .ann-track {
-  animation-play-state: paused;
-}
-
-@keyframes ann-reel {
-  to { transform: translateX(-50%); }
-}
-
-#home-anniversary .ann-list {
-  display: flex;
-  gap: 24px;
-  margin: 0;
-  padding: 10px 12px 20px;
-  list-style: none;
-}
-
-/* Milestone card */
-#home-anniversary .reel-card {
-  width: 260px;
-  margin: 0;
-  padding: 0 0 22px;
-  overflow: hidden;
-  border-radius: 8px;
-  background: #fff;
-  box-shadow: 0 4px 14px rgba(36, 49, 70, .12);
-  list-style: none;
-}
-
-#home-anniversary .reel-card::before {
-  content: none;
-}
-
-#home-anniversary .reel-card img {
+#home-anniversary .box .image img {
   display: block;
   width: 100% !important;  /* the theme forces img sizes with !important */
-  height: 170px !important;
-  max-width: none;
-  margin-bottom: 18px;
+  height: auto !important;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
   object-fit: cover;
 }
 
-#home-anniversary .reel-year,
-#home-anniversary .reel-title {
+#home-anniversary .box .title {
   display: block;
-  padding: 0 22px;
-}
-
-#home-anniversary .reel-year {
-  margin-bottom: 4px;
+  margin-bottom: -6px;
   color: var(--primary-orange);
-  font-size: 22px;
-  font-weight: 700;
+  font-size: 25px;
 }
 
-#home-anniversary .reel-title {
-  color: var(--primary-dark-blue);
-  font-size: 16px;
-  line-height: 1.4;
-}
-
-/* Reduced motion: no auto-scroll, the carousel scrolls by hand */
-@media (prefers-reduced-motion: reduce) {
-  #home-anniversary .ann-track { animation: none; }
-  #home-anniversary .ann-reel { overflow-x: auto; }
-  #home-anniversary .ann-list[aria-hidden] { display: none; }
-}
-
-/* Tablet and mobile */
+/* Tablet: two boxes per row (the theme stacks them one per row below 1024px) */
 @media (max-width: 1023px) {
   #home-anniversary { padding: 70px 0 10px; }
+  #home-anniversary .flex-row-style.four-wide { display: flex; }
+  #home-anniversary .flex-row-style.four-wide .box { width: calc(50% - 10px) !important; }
 }
 
-@media (max-width: 767px) {
+/* Mobile: one box per row, as in the rest of the site */
+@media (max-width: 575px) {
   #home-anniversary { padding: 50px 0 10px; }
-  #home-anniversary .ann-reel { margin-top: 35px; }
-  #home-anniversary .ann-list { gap: 16px; }
-  #home-anniversary .reel-card { width: 220px; }
-  #home-anniversary .reel-card img { height: 145px !important; }
+  #home-anniversary .anniversary-copy { margin-bottom: 30px; }
+  #home-anniversary .flex-row-style.four-wide { display: block; }
+  #home-anniversary .flex-row-style.four-wide .box { width: 100% !important; }
+  #home-anniversary .box .image img { aspect-ratio: 16 / 9; }
 }

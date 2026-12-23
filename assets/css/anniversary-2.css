@@ -62,6 +62,11 @@
   opacity: 1;
 }
 
+/* 2006: keep the "Worldwide Meeting" screen in frame */
+#home-anniversary-2 .ex-frame img[src$="2006.jpg"] {
+  object-position: 5% 50%;
+}
+
 /* Caption under the photo, arrows on the right */
 #home-anniversary-2 .ex-caption {
   display: flex;

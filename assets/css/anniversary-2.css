@@ -62,8 +62,8 @@
   opacity: 1;
 }
 
-/* 2006: keep the "Worldwide Meeting" screen in frame */
-#home-anniversary-2 .ex-frame img[src*="2006.jpg"] {
+/* Photos whose subject sits on the left (2006: the "Worldwide Meeting" screen) */
+#home-anniversary-2 .ex-frame img.is-left {
   object-position: 5% 50%;
 }
 
